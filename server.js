@@ -614,13 +614,8 @@ app.post('/api/maintenance/archive', async (req, res) => {
     } catch (error) { res.status(500).json({ error: "歸檔失敗" }); }
 });
 
-// --- Export App for Vercel ---
-export default app;
-
-// --- Start Server (only if not in Vercel) ---
-if (!process.env.VERCEL) {
-  startServer();
-}
+// --- Start Server ---
+startServer();
 
 async function startServer() {
   if (process.env.NODE_ENV !== 'production') {
